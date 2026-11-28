@@ -1292,7 +1292,7 @@ a.timeline__item:hover::after { opacity: 1; right: 14px; }
   border-color: #bf0000;
 }
 .affiliate-btn--amazon {
-  background: linear-gradient(135deg, #232f3e 0%, #ff9900 100%);
+  background: linear-gradient(135deg, #232f3e 0%, #c45500 100%);
   color: white;
   border-color: #ff9900;
 }
@@ -1320,7 +1320,7 @@ a.timeline__item:hover::after { opacity: 1; right: 14px; }
   color: white;
 }
 .affiliate-btn--amazon:hover {
-  background: linear-gradient(135deg, #2d3a4d 0%, #ffb340 100%);
+  background: linear-gradient(135deg, #2d3a4d 0%, #e47911 100%);
   border-color: #ffb340;
   box-shadow: 0 6px 18px rgba(255, 153, 0, 0.45);
   color: white;
@@ -1376,6 +1376,8 @@ a.timeline__item:hover::after { opacity: 1; right: 14px; }
 .affiliate-pill--rakuten:hover { box-shadow: 0 4px 12px rgba(191, 0, 0, 0.35); color: white; }
 .affiliate-pill--yahoo { background: linear-gradient(135deg, #4a0f8c 0%, #7b0dbf 100%); }
 .affiliate-pill--yahoo:hover { box-shadow: 0 4px 12px rgba(123, 13, 191, 0.35); color: white; }
+.affiliate-pill--amazon { background: linear-gradient(135deg, #232f3e 0%, #c45500 100%); }
+.affiliate-pill--amazon:hover { box-shadow: 0 4px 12px rgba(255, 153, 0, 0.35); color: white; }
 .affiliate-pill .icon-svg { color: rgba(255,255,255,0.85); flex-shrink: 0; }
 
 /* 一覧ページの並べ替えチップ（app.js initListSort が制御） */
