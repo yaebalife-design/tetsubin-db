@@ -2630,3 +2630,21 @@ html { scroll-behavior: smooth; }
     scroll-behavior: auto !important;
   }
 }
+
+/* 条件別おすすめ（guide/osusume）の銘柄カード。スマホでは1枚約580pxあり、21枚で記事の6割を占めていた。
+   スマホだけ「左に小さな画像・右に名前と価格・下の段にボタン」の2段組みにする（2026-12-10）。
+   .bottle__info を display:contents にして、中の要素を直接グリッドに並べる。 */
+@media (max-width: 600px) {
+  .os-picks .bottle { display: grid; grid-template-columns: 76px 1fr; column-gap: 12px; row-gap: 0; padding: 14px; }
+  .os-picks .bottle--no-img { grid-template-columns: 1fr; }
+  .os-picks .bottle__img,
+  .os-picks .bottle__img--product { grid-column: 1; grid-row: 1 / 4; width: 76px; height: 96px; min-height: 0; }
+  .os-picks .bottle__info { display: contents; }
+  .os-picks .bottle__info > h3,
+  .os-picks .bottle__spec,
+  .os-picks .bottle__price { grid-column: -2; }
+  .os-picks .bottle__info > h3 { font-size: 16px; line-height: 1.45; margin-bottom: 4px; }
+  .os-picks .bottle__spec { font-size: 12px; margin-bottom: 4px; }
+  .os-picks .bottle__price { font-size: 16px; margin-bottom: 0; }
+  .os-picks .bottle__links { grid-column: 1 / -1; margin-top: 10px; gap: 8px 10px; }
+}
