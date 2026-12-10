@@ -2648,3 +2648,8 @@ html { scroll-behavior: smooth; }
   .os-picks .bottle__price { font-size: 16px; margin-bottom: 0; }
   .os-picks .bottle__links { grid-column: 1 / -1; margin-top: 10px; gap: 8px 10px; }
 }
+
+/* 列が少なく幅に収まる表（min-width:0）は横に動かないので、スマホの「横にスクロールできます」を出さない（2026-12-10） */
+@media (max-width: 600px) {
+  .article-table-wrap--fit::before { display: none; }
+}
