@@ -2657,7 +2657,7 @@ html { scroll-behavior: smooth; }
 /* =====================================================================
    UI刷新 2026-12
    絞り込みつきの一覧（.finder / .kgrid / .kcard）、銘柄ページの写真先頭レイアウト、
-   トップの条件検索、記事の「先に結論」。色は既存のトークン（黒×銅×金）だけを使う。
+   記事の「先に結論」。色は既存のトークン（黒×銅×金）だけを使う。
    ===================================================================== */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :where(a, button, select, input, summary):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
@@ -2895,34 +2895,15 @@ details.art-toc { padding: 0; }
 }
 
 /* ---- トップ ---- */
-.hero { min-height: 0; padding: 72px 24px 64px; }
-.hero::before { background: linear-gradient(180deg, rgba(12,10,8,.5), rgba(12,10,8,.78)); }
-.hero h1 { font-size: clamp(33px, 5.2vw, 58px); margin-bottom: 14px; }
-.hero p { margin-bottom: 26px; }
-.hfind { max-width: 860px; margin: 0 auto 20px; padding: 16px; display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 12px; align-items: end; text-align: left; background: #fff; border-radius: 12px; }
-.hfind label span { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; color: var(--green-dark); }
-.hfind select { appearance: none; width: 100%; min-height: 50px; padding: 0 34px 0 13px; border: 1px solid #d5cab8; border-radius: 6px; font: 500 15px/1.2 var(--sans); color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237a4f25' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center; }
-.hfind button { min-height: 50px; min-width: 168px; padding: 0 20px; border: 0; border-radius: 6px; background: linear-gradient(135deg, #e0c074, #c9a23f); color: #1a1408; font-size: 15.5px; font-weight: 700; cursor: pointer; }
-.hfind button:hover { filter: brightness(1.06); }
-.hquick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.hquick a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(224,192,116,.45); border-radius: 6px; color: #fff; font-size: 14px; background: rgba(12,10,8,.35); }
-.hquick a:hover { border-color: var(--gold-light); color: var(--gold-light); }
-.hfacts { margin: 24px 0 0 !important; font-size: 13.5px !important; color: rgba(255,255,255,.78) !important; max-width: none !important; }
-.hfacts strong { color: var(--gold-light); font-family: var(--serif); font-size: 17px; }
 .readgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .readcard { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .readcard:hover { border-color: var(--gold); }
 .readcard img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .readcard span { padding: 13px 15px 16px; font-family: var(--serif); font-size: 15.5px; font-weight: 700; line-height: 1.55; }
 .readcard small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 12.5px; font-weight: 400; color: var(--sub); line-height: 1.6; }
-@media (max-width: 900px) { .readgrid { grid-template-columns: 1fr 1fr; } .hfind { grid-template-columns: 1fr 1fr 1fr; } .hfind button { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .readgrid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) {
   .section { margin-bottom: 52px; }
-  .hero { padding: 34px 18px 34px; }
-  .hero h1 { margin-bottom: 10px; }
-  .hero p { font-size: 14.5px; line-height: 1.75; margin-bottom: 18px; }
-  .hfind { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
-  .hfind label:first-child { grid-column: 1 / -1; }
   .readgrid { gap: 12px; }
   .readcard span { padding: 10px 12px 13px; font-size: 14px; }
   .readcard small { display: none; }
@@ -2956,14 +2937,11 @@ details.art-toc { padding: 0; }
   .kshops__l { flex-basis: auto; margin: 0; }
   .kshops .affiliate-pill { padding: 0 12px; min-height: 40px; }
   .finder__n .sr-m { display: none; }
-  .hero h1 { font-size: clamp(27px, 8vw, 33px); }
-  .hero h1 .accent { padding: 0; }
   .detail-hero::before { background: linear-gradient(180deg, rgba(12,10,8,.35), rgba(12,10,8,.88)); }
   .region-grid > .pattern-tile:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 120px; }
 }
 .kprice small, .kprice small:first-child { margin-left: 7px; }
 h1, .section__title, .page-h1 { text-wrap: balance; }
-.hfacts { text-wrap: balance !important; }
 .workshop-h1, h1 + .section { margin-top: 26px; }
 /* 見出しのアイコンだけが別の行に残らないように、アイコンは左に固定して文字だけ折り返す */
 h2:not(.section__title) > .icon-svg:first-child { position: absolute; left: 0; top: .22em; margin: 0; }
@@ -2972,10 +2950,7 @@ h2:not(.section__title):has(> .icon-svg:first-child) { position: relative; paddi
 @media (min-width: 1180px) { .container--article:has(.art-side) .art-toc { display: none; } }
 /* 表も本文と同じ柱の幅に */
 .container--article .article-table-wrap, .container--article:has(.art-side) .article-table-wrap { width: 100%; margin-left: 0; margin-right: 0; }
-.br-m { display: none; }
 @media (max-width: 600px) {
-  .br-m { display: inline; }
-  .hero h1 { font-size: clamp(34px, 10vw, 40px); line-height: 1.25; }
   .warn-card { flex-wrap: wrap; padding: 20px 18px; gap: 12px; }
   .warn-card__icon { width: 38px; height: 38px; }
   .warn-card h3 { font-size: 18px; }
@@ -2995,7 +2970,6 @@ h2:not(.section__title):has(> .icon-svg:first-child) { position: relative; paddi
 .item-photo--none .icon-svg { width: 54px; height: 54px; }
 .finder__zero p { margin-bottom: 16px; }
 .finder__reset { min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--iron); color: var(--gold-light); font-size: 15px; font-weight: 600; cursor: pointer; }
-.hfind button:disabled { background: #e6dfd2; color: #5c534a; cursor: default; filter: none; }
 .finder.is-open .finder__panel { transition: transform .28s var(--ease), visibility 0s; }
 .kprice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; }
 .kprice small, .kprice small:first-child { margin-left: 0; }
@@ -3004,7 +2978,7 @@ h2:not(.section__title):has(> .icon-svg:first-child) { position: relative; paddi
 @media (max-width: 900px) { body:has(.buy-cta-mobile) main { padding-bottom: 40px; } body:has(.buy-cta-mobile) { padding-bottom: 76px; } }
 @media (max-width: 768px) {
   /* iPhone は16px未満の入力欄に触れると画面が勝手に拡大するため */
-  .finder__s select, .hfind select { font-size: 16px; }
+  .finder__s select { font-size: 16px; }
   .finder__sort { min-width: 0; flex: 0 1 auto; }
   .finder__sort select { font-size: 16px; width: 100%; max-width: 142px; padding-right: 24px; text-overflow: ellipsis; }
 }
@@ -3014,3 +2988,5 @@ h2:not(.section__title):has(> .icon-svg:first-child) { position: relative; paddi
   .finder__sort select { max-width: 124px; }
 }
 h1, .page-h1 { word-break: auto-phrase; }
+/* トップの一番上は改修前のまま（2026-12-23 社長） */
+.hero h1 { text-wrap: wrap; word-break: normal; }

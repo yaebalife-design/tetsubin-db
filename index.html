@@ -56,20 +56,28 @@
 <section class="hero">
   <div class="hero__bg" style="background-image:url('assets/images/hero.webp');background-size:cover;background-position:center;"></div>
   <div class="hero__inner">
-    <h1>南部鉄瓶を、<br class="br-m"><span class="accent">条件</span>から探す。</h1>
-    <p>IHで使えるか、何人で使うか、予算はいくらか。<br>盛岡・水沢の工房の鉄瓶を、まとめて絞り込めます。</p>
-    <form class="hfind" action="search" method="get" data-src="assets/kettles.json?v=20261224a">
-      <label><span>熱源</span><select name="heat"><option value="">指定なし</option><option value="ih">IH対応</option><option value="direct">直火・ガス（IH非対応）</option></select></label>
-      <label><span>容量</span><select name="capacity"><option value="">指定なし</option><option value="small">0.4L以下</option><option value="medium">0.5〜0.8L</option><option value="large">0.9〜1.2L</option><option value="xl">1.3L以上</option></select></label>
-      <label><span>予算</span><select name="budget"><option value="">指定なし</option><option value="under-15k">1.5万円以下</option><option value="15k-25k">1.5〜2.5万円</option><option value="25k-50k">2.5〜5万円</option><option value="over-50k">5万円〜</option></select></label>
-      <button type="submit">鉄瓶を探す</button>
-    </form>
-    <div class="hquick">
-      <a href="heat-source/ih">IH対応をすべて見る</a>
-      <a href="guide/osusume">条件別のおすすめ</a>
-      <a href="authenticity/">本物の見分け方</a>
+    <span class="hero__eyebrow">NAMBU TETSUBIN DATABASE</span>
+    <h1>南部鉄瓶を、<span class="accent">模様</span>から探す。</h1>
+    <div class="hero__divider"></div>
+    <p><span class="nbk">盛岡と水沢、</span><span class="nbk">岩手の工房が鋳る</span><span class="nbk">南部鉄瓶を、</span><span class="nbk">あられ・亀甲などの模様・</span><span class="nbk">容量・熱源（IH対応）・予算</span><span class="nbk">から横断検索。</span><br><span class="nbk">価格も銘柄も、</span><span class="nbk">各工房の公式サイトや</span><span class="nbk">正規取扱店で確認した</span><span class="nbk">情報を集めた</span><span class="nbk">データベースです。</span></p>
+    <div class="hero__stats">
+      <div class="hero__stat">
+        <span class="num" data-count="16">16</span>
+        <span class="label">WORKSHOPS</span>
+      </div>
+      <div class="hero__stat">
+        <span class="num" data-count="210">210</span>
+        <span class="label">銘柄収録</span>
+      </div>
+      <div class="hero__stat">
+        <span class="num" data-count="9">9</span>
+        <span class="label">PATTERNS</span>
+      </div>
+      <div class="hero__stat">
+        <span class="num">1975</span>
+        <span class="label">伝統的工芸品指定</span>
+      </div>
     </div>
-    <p class="hfacts"><strong>16</strong>工房・<strong>210</strong>銘柄を、公式サイトと正規取扱店で確認して掲載</p>
   </div>
 </section>
 
@@ -78,7 +86,7 @@
   <!-- 鉄瓶を見つける（4軸逆引き） -->
   <section class="section reveal" style="margin-top: 8px;">
     <div class="section__head">
-      <h2 class="section__title"><svg class="icon-svg" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>ひとつの軸から探す</h2>
+      <h2 class="section__title"><svg class="icon-svg" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>鉄瓶を見つける</h2>
     </div>
     <div class="discover-grid discover-grid--4">
       <a href="pattern/" class="discover-tile">

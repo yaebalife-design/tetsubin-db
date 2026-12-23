@@ -135,7 +135,7 @@
       }
       window.addEventListener('popstate', function () { if (f.classList.contains('is-open')) closed(); });
 
-      // URL の条件を復元（トップの条件検索・銘柄ページの「似た条件」からも来る）
+      // URL の条件を復元（銘柄ページの「似た条件」からも来る）
       var u = new URLSearchParams(location.search);
       chips.forEach(function (c) {
         if ((u.get(c.dataset.k) || '').split(',').indexOf(c.dataset.v) >= 0) c.setAttribute('aria-pressed', 'true');
@@ -190,25 +190,7 @@
     });
   }
 
-  // 5. トップの条件検索。選ぶたびに件数を出す（データが取れなくても検索はできる）
-  function initHeroFind() {
-    var form = document.querySelector('.hfind');
-    if (!form) return;
-    var sel = Array.prototype.slice.call(form.querySelectorAll('select')), btn = form.querySelector('button');
-    var rows = null;
-    function update() {
-      if (!rows) return;
-      var n = rows.filter(function (r) { return sel.every(function (s, i) { return !s.value || r[i] === s.value; }); }).length;
-      btn.textContent = n ? n + '銘柄を見る' : '該当する銘柄なし';
-      btn.disabled = !n;
-    }
-    fetch(form.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (d) { rows = d; update(); }).catch(function () {});
-    sel.forEach(function (s) { s.addEventListener('change', update); });
-    form.addEventListener('submit', function () { sel.forEach(function (s) { if (!s.value) s.disabled = true; }); });
-    window.addEventListener('pageshow', function () { sel.forEach(function (s) { s.disabled = false; }); update(); });
-  }
-
-  // 6. 銘柄ページの固定バーは、購入ボタンが見えている間は引っ込める
+  // 5. 銘柄ページの固定バーは、購入ボタンが見えている間は引っ込める
   function initBuyBar() {
     var bar = document.querySelector('.buy-cta-mobile'), buy = document.getElementById('buy');
     if (!bar || !buy || !('IntersectionObserver' in window)) return;
@@ -219,7 +201,6 @@
     initHeaderShadow();
     initNavToggle();
     initFinder();
-    initHeroFind();
     initBuyBar();
   }
 
