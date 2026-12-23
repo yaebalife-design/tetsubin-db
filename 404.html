@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v=20261224a">
+<script>document.documentElement.className+=" js"</script>
+<script src="/assets/app.js?v=20261224a" defer></script>
 </head>
 <body>
 
@@ -16,13 +18,14 @@
   <div class="site-header__inner">
     <div class="logo"><a href="/">南部鉄瓶-DB</a></div>
     <a class="head-search" href="/search"><svg class="icon-svg" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-search"/></svg>探す</a>
-    <nav class="site-nav">
-      <a href="/">トップ</a>
-      <a href="/pattern/">模様で探す</a>
-      <a href="/workshop/">工房一覧</a>
+    <button class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav"><svg class="icon-svg" width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#i-menu"/></svg></button>
+    <nav class="site-nav" id="site-nav">
+      <a href="/search">条件で探す</a>
+      <a href="/pattern/">模様</a>
+      <a href="/workshop/">工房</a>
       <a href="/authenticity/">本物の見分け方</a>
       <a href="/furusato">ふるさと納税</a>
-      <a href="/guide/">ガイド</a>
+      <a href="/guide/">選び方ガイド</a>
     </nav>
   </div>
 </header>
@@ -33,7 +36,7 @@
   <p style="color:var(--sub);font-size:14px;margin-bottom:32px;">お探しのページは移動・削除されたか、URLが正しくない可能性があります。</p>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
     <a href="/" class="btn btn--lg">トップに戻る</a>
-    <a href="/pattern/" class="btn btn--outline btn--lg">模様で探す</a>
+    <a href="/search" class="btn btn--outline btn--lg">条件で探す</a>
     <a href="/workshop/" class="btn btn--outline btn--lg">工房から探す</a>
   </div>
   <p style="color:var(--sub);font-size:13px;margin-top:28px;">よく見られているページ：<a href="/guide/" style="color:var(--gold-deep);">鉄瓶の選び方ガイド</a> ／ <a href="/guide/care" style="color:var(--gold-deep);">お手入れ</a> ／ <a href="/authenticity/" style="color:var(--gold-deep);">本物の見分け方</a> ／ <a href="/furusato" style="color:var(--gold-deep);">ふるさと納税</a></p>

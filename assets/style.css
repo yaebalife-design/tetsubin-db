@@ -2984,3 +2984,33 @@ h2:not(.section__title):has(> .icon-svg:first-child) { position: relative; paddi
 .kcard__ws { align-items: center; margin: -4px 0; }
 .exrow__n a { display: inline-block; }
 .item-layout + .section, .item-layout + section { margin-top: 48px; }
+.finder__note { grid-column: 2; font-size: 12px; line-height: 1.6; color: var(--sub); }
+.readnote { margin: -14px 0 10px; font-size: 12px; color: var(--sub); }
+.site-header .nav-toggle { order: 3; }
+@media (max-width: 768px) { .finder__note { grid-column: 1; } }
+/* ---- 点検の反映 ---- */
+:root { --gold-deep: #7f5f1e; --sub-2: #6c645b; }
+.breadcrumb a { color: var(--green-dark); }
+.item-photo--none { height: 150px; }
+.item-photo--none .icon-svg { width: 54px; height: 54px; }
+.finder__zero p { margin-bottom: 16px; }
+.finder__reset { min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--iron); color: var(--gold-light); font-size: 15px; font-weight: 600; cursor: pointer; }
+.hfind button:disabled { background: #e6dfd2; color: #5c534a; cursor: default; filter: none; }
+.finder.is-open .finder__panel { transition: transform .28s var(--ease), visibility 0s; }
+.kprice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; }
+.kprice small, .kprice small:first-child { margin-left: 0; }
+.kcard h3 a { display: inline-block; padding: 2px 0; }
+.kcard h3 { margin: -2px 0; }
+@media (max-width: 900px) { body:has(.buy-cta-mobile) main { padding-bottom: 40px; } body:has(.buy-cta-mobile) { padding-bottom: 76px; } }
+@media (max-width: 768px) {
+  /* iPhone は16px未満の入力欄に触れると画面が勝手に拡大するため */
+  .finder__s select, .hfind select { font-size: 16px; }
+  .finder__sort { min-width: 0; flex: 0 1 auto; }
+  .finder__sort select { font-size: 16px; width: 100%; max-width: 142px; padding-right: 24px; text-overflow: ellipsis; }
+}
+@media (max-width: 380px) {
+  .finder__bar { padding: 8px 14px; gap: 6px; }
+  .finder__open { padding: 0 10px; }
+  .finder__sort select { max-width: 124px; }
+}
+h1, .page-h1 { word-break: auto-phrase; }

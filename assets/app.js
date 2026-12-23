@@ -75,6 +75,9 @@
         }
         return true;
       }
+      function save(url) {
+        try { history.replaceState({ n: shown, sheet: f.classList.contains('is-open') }, '', url || location.href); } catch (e) {}
+      }
       function apply(keepUrl) {
         var s = state(), n = 0, count = 0;
         cards.forEach(function (c) {
@@ -101,7 +104,7 @@
         if (keepUrl) return;
         var q = Object.keys(s).map(function (k) { return k + '=' + s[k].join(','); });
         if (sort.selectedIndex > 0) q.push('sort=' + sort.value);
-        try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash); } catch (e) {}
+        save(location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash);
       }
       function order() {
         var p = sort.value.split('-'), sign = p[1] === 'desc' ? -1 : 1;
@@ -116,12 +119,21 @@
         f.classList.toggle('is-open', v);
         document.body.classList.toggle('is-locked', v);
         open.setAttribute('aria-expanded', String(v));
-        if (v) f.querySelector('.finder__x').focus(); else open.focus();
+        if (v) { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); f.querySelector('.finder__x').focus(); }
+        else { panel.setAttribute('role', 'group'); panel.removeAttribute('aria-modal'); open.focus({ preventScroll: true }); }
+      }
+      // シートを開くと履歴を1つ積む。スマホの「戻る」で、前のページではなくシートが閉じるようにするため
+      var toTop = false;
+      function closed() {
+        toggle(false); apply();
+        if (toTop) setTimeout(function () { window.scrollTo(0, Math.max(0, grid.getBoundingClientRect().top + window.scrollY - 178)); }, 30);
+        toTop = false;
       }
       function close(top) {
-        toggle(false);
-        if (top) window.scrollTo(0, Math.max(0, grid.getBoundingClientRect().top + window.scrollY - 150));
+        toTop = !!top;
+        if (history.state && history.state.sheet) history.back(); else closed();
       }
+      window.addEventListener('popstate', function () { if (f.classList.contains('is-open')) closed(); });
 
       // URL の条件を復元（トップの条件検索・銘柄ページの「似た条件」からも来る）
       var u = new URLSearchParams(location.search);
@@ -135,6 +147,7 @@
         else if (Array.prototype.some.call(i.options, function (o) { return o.value === v; })) i.value = v;
       });
       if (u.get('sort') && Array.prototype.some.call(sort.options, function (o) { return o.value === u.get('sort'); })) { sort.value = u.get('sort'); order(); }
+      if (history.state && history.state.n > step) shown = history.state.n;   // 「さらに表示」で開いた所まで戻す
       apply(true);
 
       chips.forEach(function (c) {
@@ -147,7 +160,7 @@
       sort.addEventListener('change', function () { order(); shown = step; apply(); });
       more.addEventListener('click', function () {
         var first = cards.filter(function (c) { return hit(c, state()); })[shown];
-        shown += step; apply(true);
+        shown += step; apply();
         if (first) first.querySelector('h3 a').focus({ preventScroll: true });
       });
       f.querySelector('.finder__clear').addEventListener('click', function () {
@@ -155,7 +168,11 @@
         inputs.forEach(function (i) { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
         shown = step; apply();
       });
-      open.addEventListener('click', function () { toggle(true); });
+      zero.querySelector('.finder__reset').addEventListener('click', function () { f.querySelector('.finder__clear').click(); });
+      open.addEventListener('click', function () {
+        try { history.pushState({ n: shown, sheet: true }, '', location.href); } catch (e) {}
+        toggle(true);
+      });
       f.querySelector('.finder__x').addEventListener('click', function () { close(); });
       f.querySelector('.finder__back').addEventListener('click', function () { close(); });
       go.addEventListener('click', function () { close(true); });
@@ -168,7 +185,7 @@
         else if (!e.shiftKey && document.activeElement === t[t.length - 1]) { e.preventDefault(); t[0].focus(); }
       });
       window.matchMedia('(min-width: 769px)').addEventListener('change', function (m) {
-        if (m.matches && f.classList.contains('is-open')) toggle(false);
+        if (m.matches && f.classList.contains('is-open')) close();
       });
     });
   }
@@ -182,7 +199,8 @@
     function update() {
       if (!rows) return;
       var n = rows.filter(function (r) { return sel.every(function (s, i) { return !s.value || r[i] === s.value; }); }).length;
-      btn.textContent = n ? n + '銘柄を見る' : '該当なし（条件を変える）';
+      btn.textContent = n ? n + '銘柄を見る' : '該当する銘柄なし';
+      btn.disabled = !n;
     }
     fetch(form.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (d) { rows = d; update(); }).catch(function () {});
     sel.forEach(function (s) { s.addEventListener('change', update); });

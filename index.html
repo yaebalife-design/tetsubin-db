@@ -58,7 +58,7 @@
   <div class="hero__inner">
     <h1>南部鉄瓶を、<br class="br-m"><span class="accent">条件</span>から探す。</h1>
     <p>IHで使えるか、何人で使うか、予算はいくらか。<br>盛岡・水沢の工房の鉄瓶を、まとめて絞り込めます。</p>
-    <form class="hfind" action="search" method="get" data-src="assets/kettles.json">
+    <form class="hfind" action="search" method="get" data-src="assets/kettles.json?v=20261224a">
       <label><span>熱源</span><select name="heat"><option value="">指定なし</option><option value="ih">IH対応</option><option value="direct">直火・ガス（IH非対応）</option></select></label>
       <label><span>容量</span><select name="capacity"><option value="">指定なし</option><option value="small">0.4L以下</option><option value="medium">0.5〜0.8L</option><option value="large">0.9〜1.2L</option><option value="xl">1.3L以上</option></select></label>
       <label><span>予算</span><select name="budget"><option value="">指定なし</option><option value="under-15k">1.5万円以下</option><option value="15k-25k">1.5〜2.5万円</option><option value="25k-50k">2.5〜5万円</option><option value="over-50k">5万円〜</option></select></label>
@@ -116,12 +116,13 @@
     </div>
   </section>
 
-  <!-- よく読まれているガイド（2026-12。検索から来る人の8割近くが読む記事をトップにも出す） -->
+  <!-- 買う前に読まれているガイド -->
   <section class="section">
     <div class="section__head">
       <h2 class="section__title"><svg class="icon-svg" aria-hidden="true"><use href="assets/icons.svg#i-info"/></svg>買う前に読まれているガイド</h2>
       <a href="guide/" class="section__more">すべてのガイド <svg class="icon-svg" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
     </div>
+    <p class="readnote">画像はイメージ</p>
     <div class="readgrid">
       <a class="readcard" href="guide/ih"><img src="assets/images/guide_ih.webp" alt="" width="1200" height="525" loading="lazy" decoding="async"><span>IHで使える鉄瓶の見分け方<small>商品ページのどこを見れば分かるか</small></span></a>
       <a class="readcard" href="guide/price"><img src="assets/images/guide_price.webp" alt="" width="1200" height="525" loading="lazy" decoding="async"><span>南部鉄瓶の値段と相場<small>本物は1万円台から。価格差の理由</small></span></a>
@@ -213,7 +214,7 @@
   <section class="section reveal">
     <div class="section__head">
       <h2 class="section__title"><svg class="icon-svg" aria-hidden="true"><use href="assets/icons.svg#i-kettle"/></svg>注目の工房</h2>
-      <span class="section__sub">公式・正規取扱店で確認済み ／ <em style="font-style:normal;opacity:0.7;">画像はイメージ</em></span>
+      <span class="section__sub">公式・正規取扱店で確認済み ／ <em style="font-style:normal;">画像はイメージ</em></span>
     </div>
     <div class="grid">
       <a href="workshop/iwachu" class="card">
