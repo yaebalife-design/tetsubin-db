@@ -2990,3 +2990,21 @@ h2:not(.section__title):has(> .icon-svg:first-child) { position: relative; paddi
 h1, .page-h1 { word-break: auto-phrase; }
 /* トップの一番上は改修前のまま（2026-12-23 社長） */
 .hero h1 { text-wrap: wrap; word-break: normal; }
+
+/* 銘柄ページ: 返礼品への直接リンクと、通販で探せる近い鉄瓶（2026-12-25） */
+.item-side--long { position: static; } /* 画面より長いので追従させない（下のボタンが最後まで見えなくなる） */
+.item-side .ifs { margin: 22px 0 0 !important; padding-top: 20px; border-top: 1px solid var(--line); }
+.ifs h2, .near-shops h2 { font-family: var(--serif); font-size: 17px; margin: 0 0 8px; }
+.near-shops h2 small { display: block; margin-top: 2px; font-family: var(--sans, inherit); font-size: 12px; font-weight: 400; color: var(--sub); }
+.ifs__n { margin: 12px 0 8px; font-size: 14.5px; font-weight: 600; line-height: 1.6; }
+.ifs__n span { display: block; font-family: var(--serif); color: var(--gold-deep); }
+.ifs__l { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ifs__l .affiliate-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }
+.ifs__l .affiliate-link:hover { border-color: var(--gold); }
+.ifs__s { margin: 6px 0 0; font-size: 12px; line-height: 1.7; color: var(--sub-2); }
+.ifs__s .affiliate-link { font-size: 12px; }
+.near-shops .exlist { margin-bottom: 10px; }
+.near-shops .exrow { grid-template-columns: 96px minmax(0, 1fr); }
+.near-shops .exrow__b { padding: 11px 12px 12px; }
+.near-shops .exrow__c { margin-left: 8px; font-size: 12px; }
+.item-side .near-shops { margin: 12px 0 0 !important; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
